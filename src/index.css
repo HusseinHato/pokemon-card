@@ -1,0 +1,377 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Alata&display=swap');
+@import "tailwindcss";
+
+@theme {
+    --font-noto: 'Noto Sans', sans-serif;
+    --font-archivo: 'Archivo', sans-serif;
+    --font-alata: 'Alata', sans-serif;
+}
+
+.card {
+    --foil-brightness: 0.55;
+}
+
+.card {
+    --grain: url(/img/grain.webp);
+    --glitter: url(/img/glitter.png);
+    --glittersize: 25%;
+    --space: 5%;
+    --angle: 133deg;
+    --imgsize: cover;
+    --red: #f80e35;
+    --yellow: #eedf10;
+    --green: #21e985;
+    --blue: #0dbde9;
+    --violet: #c929f1;
+    --clip: inset(9.85% 8% 52.85% 8%);
+    --clip-invert: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 0 47.15%, 91.5% 47.15%, 91.5% 9.85%, 8% 9.85%, 8% 47.15%, 0 50%);
+    --clip-stage: polygon(91.5% 9.85%, 57% 9.85%, 54% 12%, 17% 12%, 16% 14%, 12% 16%, 8% 16%, 8% 47.15%, 92% 47.15%);
+    --clip-stage-invert: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 0 47.15%, 91.5% 47.15%, 91.5% 9.85%, 57% 9.85%, 54% 12%, 17% 12%, 16% 14%, 12% 16%, 8% 16%, 8% 47.15%, 0 50%);
+    --clip-trainer: inset(14.5% 8.5% 48.2% 8.5%);
+    --clip-borders: inset(2.8% 4% round 2.55% / 1.5%);
+
+    --sunpillar-1: hsl(2, 100%, 73%);
+    --sunpillar-2: hsl(53, 100%, 69%);
+    --sunpillar-3: hsl(93, 100%, 69%);
+    --sunpillar-4: hsl(176, 100%, 76%);
+    --sunpillar-5: hsl(228, 100%, 74%);
+    --sunpillar-6: hsl(283, 100%, 73%);
+
+    --sunpillar-clr-1: var(--sunpillar-1);
+    --sunpillar-clr-2: var(--sunpillar-2);
+    --sunpillar-clr-3: var(--sunpillar-3);
+    --sunpillar-clr-4: var(--sunpillar-4);
+    --sunpillar-clr-5: var(--sunpillar-5);
+    --sunpillar-clr-6: var(--sunpillar-6);
+
+}
+
+.card,
+.card__rotator {
+    aspect-ratio: var(--card-aspect);
+    border-radius: var(--card-radius);
+}
+
+.card,
+.card * {
+    outline: transparent solid 1px;
+}
+
+.card {
+    transform: translate3d(0px, 0px, 0.01px);
+    pointer-events: none;
+    z-index: calc(var(--card-scale) * 2);
+    will-change: transform, visibility, z-index;
+    transform-style: preserve-3d;
+}
+
+.card__translater {
+    width: auto;
+    position: relative;
+    transform: translate3d(var(--translate-x), var(--translate-y), 0.1px) scale(var(--card-scale));
+}
+
+.card__translater,
+.card__rotator {
+    /* display: grid; */
+    perspective: 600px;
+    will-change: transform, box-shadow;
+    transform-origin: center center;
+    transform-style: preserve-3d;
+}
+
+.card,
+.card__rotator {
+    aspect-ratio: var(--card-aspect);
+    border-radius: var(--card-radius);
+}
+
+.card__rotator {
+    box-shadow: transparent 0px 0px 3px -1px, transparent 0px 0px 2px 1px, transparent 0px 0px 5px 0px, black 0px 10px 20px -5px, black 0px 2px 15px -5px, transparent 0px 0px 20px 0px;
+    transition: box-shadow 0.4s, opacity 0.33s ease-out;
+}
+
+.card__rotator {
+    transform-style: preserve-3d;
+    transform: rotateY(var(--rotate-x)) rotateX(var(--rotate-y));
+    pointer-events: auto;
+}
+
+.card__rotator img {
+    height: auto;
+}
+
+.card__front {
+    opacity: 1;
+    transform: translate3d(0px, 0px, 0.01px);
+    transition: opacity 0.33s ease-out;
+}
+
+.card__front,
+.card__front * {
+    backface-visibility: hidden;
+}
+
+.card__rotator img:not(.card__back) {
+    transform: translate3d(0px, 0px, 0.01px);
+}
+
+.card__rotator * {
+    width: 100%;
+    display: grid;
+    grid-area: 1 / 1;
+    aspect-ratio: var(--card-aspect);
+    border-radius: var(--card-radius);
+    image-rendering: optimizeQuality;
+    -webkit-transform-style: preserve-3d;
+    transform-style: preserve-3d;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.card__shine,
+.card__glare {
+    will-change: transform, opacity, background-image, background-size, background-position, background-blend-mode, filter;
+}
+
+.card__shine {
+    display: grid;
+    transform: translateZ(1px);
+    z-index: 3;
+    filter: brightness(0.85) contrast(2.75) saturate(0.65);
+    mix-blend-mode: color-dodge;
+    opacity: var(--card-opacity);
+    overflow: hidden;
+    background: center center / cover transparent;
+    background-position: center center;
+}
+
+.card__glare {
+    transform: translateZ(1.41px);
+    background-image: radial-gradient(farthest-corner circle at var(--pointer-x) var(--pointer-y), hsla(0, 0%, 100%, 0.8) 10%, hsla(0, 0%, 100%, 0.65) 20%, hsla(0, 0%, 0%, 0.5) 90%);
+    opacity: var(--card-opacity);
+    mix-blend-mode: overlay;
+    overflow: hidden;
+}
+
+.card__back {
+    background-color: hsl(205, 100%, 25%);
+    transform: rotateY(180deg) translateZ(1px);
+    backface-visibility: visible;
+}
+
+/* REVERSE HOLO */
+
+.card[data-rarity$="reverse holo"] .card__glare {
+    opacity: var(--card-opacity);
+    background-image: radial-gradient(farthest-corner circle at var(--pointer-x) var(--pointer-y), hsla(0, 0%, 100%, 0.8) 10%, hsla(0, 0%, 100%, 0.5) 20%, hsla(0, 0%, 0%, 0.75) 90%);
+    filter: brightness(.7) contrast(1.5);
+}
+
+.card[data-rarity$="reverse holo"] .card__glare:after {
+    content: "";
+    opacity: var(--card-opacity);
+    background-image: radial-gradient(farthest-corner circle at var(--pointer-x) var(--pointer-y), hsl(0, 0%, 100%) 10%, hsla(0, 0%, 100%, 0.5) 20%, hsla(0, 0%, 0%, 0.5) 120%);
+    filter: brightness(1) contrast(1.5);
+}
+
+.card[data-rarity="rare holo"] .card__glare:after,
+.card[data-rarity="rare holo cosmos"] .card__glare:after,
+.card[data-rarity$="reverse holo"] .card__glare:after {
+    clip-path: var(--clip);
+}
+
+.card[data-rarity$="reverse holo"] .card__shine {
+    background-image: radial-gradient(circle at var(--pointer-x) var(--pointer-y), #fff 5%, #000 50%, #fff 80%), linear-gradient(-45deg, #000 15%, #fff, #000 85%), var(--foil);
+    background-blend-mode: soft-light, difference;
+    background-size: 120% 120%, 200% 200%, cover;
+    background-position: center center, calc((100% * var(--pointer-from-left))) calc((100% * var(--pointer-from-top))), center center;
+    filter: brightness(var(--foil-brightness)) contrast(1.5) saturate(1);
+    mix-blend-mode: color-dodge;
+    opacity: calc((1.5 * var(--card-opacity)) - var(--pointer-from-center));
+}
+
+.card.masked .card__shine,
+.card.masked .card__shine:before,
+.card.masked .card__shine:after {
+    -webkit-mask-image: var(--mask);
+    mask-image: var(--mask);
+    -webkit-mask-size: cover;
+    mask-size: cover;
+    -webkit-mask-position: center center;
+    mask-position: center center;
+}
+
+/* END REVERSE HOLO */
+
+/* ULTRA RARE */
+
+.card[data-rarity="rare ultra"][data-supertype="pokémon"] .card__shine {
+    --space: 5%;
+    --angle: 133deg;
+    --imgsize: cover;
+    background-image: var(--foil), repeating-linear-gradient(0deg, var(--sunpillar-clr-1) calc(var(--space) * 1), var(--sunpillar-clr-2) calc(var(--space) * 2), var(--sunpillar-clr-3) calc(var(--space) * 3), var(--sunpillar-clr-4) calc(var(--space) * 4), var(--sunpillar-clr-5) calc(var(--space) * 5), var(--sunpillar-clr-6) calc(var(--space) * 6), var(--sunpillar-clr-1) calc(var(--space) * 7)), repeating-linear-gradient(var(--angle), #0e152e 0%, hsl(180, 10%, 60%) 3.8%, hsl(180, 29%, 66%) 4.5%, hsl(180, 10%, 60%) 5.2%, #0e152e 10%, #0e152e 12%), radial-gradient(farthest-corner circle at var(--pointer-x) var(--pointer-y), hsla(0, 0%, 0%, 0.1) 12%, hsla(0, 0%, 0%, 0.15) 20%, hsla(0, 0%, 0%, 0.25) 120%);
+    background-position: center center, 0% var(--background-y), calc(var(--background-x) + (var(--background-y) * 0.2)) var(--background-y), var(--background-x) var(--background-y);
+    background-blend-mode: soft-light, hue, hard-light;
+    background-size: var(--imgsize), 200% 700%, 300% 100%, 200% 100%;
+    filter: brightness(calc((var(--pointer-from-center) * 0.4) + .4)) contrast(1.4) saturate(2.25);
+}
+
+.card[data-supertype="pokémon"][data-rarity="rare ultra"] .card__shine:before {
+    content: "";
+    -webkit-mask-image: none;
+    mask-image: none;
+    background-image: radial-gradient(farthest-corner circle at var(--pointer-x) var(--pointer-y), hsl(0, 0%, 100%) 0%, hsla(0, 0%, 0%, 0) 40%);
+    background-position: center;
+    background-size: cover;
+    mix-blend-mode: overlay;
+    opacity: 0.75;
+    z-index: 1;
+}
+
+.card.masked .card__shine:before {
+    -webkit-mask-image: var(--mask);
+    mask-image: var(--mask);
+    -webkit-mask-size: cover;
+    mask-size: cover;
+    -webkit-mask-position: center center;
+    mask-position: center center;
+}
+
+.card__shine:before,
+.card__shine:after {
+    --sunpillar-clr-1: var(--sunpillar-5);
+    --sunpillar-clr-2: var(--sunpillar-6);
+    --sunpillar-clr-3: var(--sunpillar-1);
+    --sunpillar-clr-4: var(--sunpillar-2);
+    --sunpillar-clr-5: var(--sunpillar-3);
+    --sunpillar-clr-6: var(--sunpillar-4);
+    grid-area: 1 / 1;
+    transform: translateZ(1px);
+    border-radius: var(--card-radius);
+}
+
+.card[data-supertype="pokémon"][data-rarity="rare ultra"] .card__shine:after {
+    content: "";
+    background-position: center center, 0% var(--background-y), calc((var(--background-x) + (var(--background-y) * 0.2)) * -1) calc(var(--background-y) * -1), var(--background-x) var(--background-y);
+    background-size: var(--imgsize), 200% 400%, 195% 100%, 200% 100%;
+    filter: brightness(calc((var(--pointer-from-center) * .4) + .8)) contrast(1.5) saturate(1.25);
+    mix-blend-mode: exclusion;
+}
+
+.card[data-rarity="rare ultra"][data-supertype="pokémon"] .card__shine:after {
+    --space: 5%;
+    --angle: 133deg;
+    --imgsize: cover;
+    background-image: var(--foil), repeating-linear-gradient(0deg, var(--sunpillar-clr-1) calc(var(--space) * 1), var(--sunpillar-clr-2) calc(var(--space) * 2), var(--sunpillar-clr-3) calc(var(--space) * 3), var(--sunpillar-clr-4) calc(var(--space) * 4), var(--sunpillar-clr-5) calc(var(--space) * 5), var(--sunpillar-clr-6) calc(var(--space) * 6), var(--sunpillar-clr-1) calc(var(--space) * 7)), repeating-linear-gradient(var(--angle), #0e152e 0%, hsl(180, 10%, 60%) 3.8%, hsl(180, 29%, 66%) 4.5%, hsl(180, 10%, 60%) 5.2%, #0e152e 10%, #0e152e 12%), radial-gradient(farthest-corner circle at var(--pointer-x) var(--pointer-y), hsla(0, 0%, 0%, 0.1) 12%, hsla(0, 0%, 0%, 0.15) 20%, hsla(0, 0%, 0%, 0.25) 120%);
+    background-position: center center, 0% var(--background-y), calc(var(--background-x) + (var(--background-y) * 0.2)) var(--background-y), var(--background-x) var(--background-y);
+    background-blend-mode: soft-light, hue, hard-light;
+    background-size: var(--imgsize), 200% 700%, 300% 100%, 200% 100%;
+    filter: brightness(calc((var(--pointer-from-center) * 0.4) + .4)) contrast(1.4) saturate(2.25);
+}
+
+.card[data-supertype="pokémon"][data-rarity="rare ultra"] .card__glare {
+    background-image: radial-gradient(farthest-corner circle at var(--pointer-x) var(--pointer-y), hsl(0, 0%, 75%) 5%, hsl(200, 5%, 35%) 60%, hsl(320, 40%, 10%) 150%);
+    background-size: 120% 150%;
+    background-position: center center;
+    mix-blend-mode: hard-light;
+    filter: brightness(1) contrast(1.2) saturate(1);
+    opacity: calc(var(--card-opacity) * .75);
+}
+
+.card__shine:after {
+    --sunpillar-clr-1: var(--sunpillar-6);
+    --sunpillar-clr-2: var(--sunpillar-1);
+    --sunpillar-clr-3: var(--sunpillar-2);
+    --sunpillar-clr-4: var(--sunpillar-3);
+    --sunpillar-clr-5: var(--sunpillar-4);
+    --sunpillar-clr-6: var(--sunpillar-5);
+    transform: translateZ(1.2px);
+}
+
+/* END ULTRA RARE */
+
+/* RARE HOLO */
+
+.card[data-rarity="rare holo"] .card__shine {
+    --scanlines-space: 1px;
+    --scanlines-light: #666;
+    --scanlines-dark: black;
+    --bars: 3%;
+    --bar-color: hsla(0, 0%, 70%, 1);
+    --bar-bg: hsla(0, 0%, 0%, 1);
+    clip-path: var(--clip);
+    background-image: repeating-linear-gradient(110deg, var(--violet), var(--blue), var(--green), var(--yellow), var(--red), var(--violet), var(--blue), var(--green), var(--yellow), var(--red), var(--violet), var(--blue), var(--green), var(--yellow), var(--red)), repeating-linear-gradient(90deg, var(--scanlines-dark) calc(var(--scanlines-space) * 0), var(--scanlines-dark) calc(var(--scanlines-space) * 2), var(--scanlines-light) calc(var(--scanlines-space) * 2), var(--scanlines-light) calc(var(--scanlines-space) * 4));
+    background-position: calc(((50% - var(--background-x)) * 2.6) + 50%) calc(((50% - var(--background-y)) * 3.5) + 50%), center center;
+    background-size: 400% 400%, cover;
+    background-blend-mode: overlay;
+    filter: brightness(1.1) contrast(1.1) saturate(1.2);
+    mix-blend-mode: color-dodge;
+}
+
+.card[data-rarity="rare holo"] .card__shine:before {
+    content: "";
+    background-image: repeating-linear-gradient(90deg, var(--bar-bg) calc(var(--bars) * 2), var(--bar-color) calc(var(--bars) * 3), var(--bar-bg) calc(var(--bars) * 3.5), var(--bar-color) calc(var(--bars) * 4), var(--bar-bg) calc(var(--bars) * 5), var(--bar-bg) calc(var(--bars) * 14)), repeating-linear-gradient(90deg, var(--bar-bg) calc(var(--bars) * 2), var(--bar-color) calc(var(--bars) * 3), var(--bar-bg) calc(var(--bars) * 3.5), var(--bar-color) calc(var(--bars) * 4), var(--bar-bg) calc(var(--bars) * 5), var(--bar-bg) calc(var(--bars) * 10));
+    background-position: calc((((50% - var(--background-x)) * 1.65) + 50%) + (var(--background-y) * 0.5)) var(--background-x), calc((((50% - var(--background-x)) * -0.9) + 50%) - (var(--background-y) * 0.75)) var(--background-y);
+    background-size: 200% 200%, 200% 200%;
+    background-blend-mode: screen;
+    filter: brightness(1.15) contrast(1.1);
+    mix-blend-mode: hard-light;
+}
+
+.card[data-rarity="rare holo"] .card__shine:after {
+    content: "";
+    background-image: radial-gradient(farthest-corner circle at var(--pointer-x) var(--pointer-y), hsla(0, 0%, 90%, 0.8) 0%, hsla(0, 0%, 78%, 0.1) 25%, hsl(0, 0%, 0%) 90%);
+    background-position: center center;
+    background-size: cover;
+    mix-blend-mode: luminosity;
+    filter: brightness(0.6) contrast(4);
+}
+
+.card[data-rarity="rare holo"] .card__glare {
+    opacity: calc(var(--card-opacity) * .8);
+    filter: brightness(0.8) contrast(1.5);
+    mix-blend-mode: overlay;
+}
+/* END RARE HOLO */
+
+/* RARE HOLO TRAINER */
+
+.card[data-rarity="rare holo trainer"] .card__shine {
+    --space: 5%;
+    --angle: -22deg;
+    --imgsize: 300% 400%;
+    clip-path: var(--clip-borders);
+    background-image: repeating-linear-gradient(var(--angle), hsla(283, 49%, 60%, 0.75) calc(var(--space) * 1), hsla(2, 74%, 59%, 0.75) calc(var(--space) * 2), hsla(53, 67%, 53%, 0.75) calc(var(--space) * 3), hsla(93, 56%, 52%, 0.75) calc(var(--space) * 4), hsla(176, 38%, 50%, 0.75) calc(var(--space) * 5), hsla(228, 100%, 77%, 0.75) calc(var(--space) * 6), hsla(283, 49%, 61%, 0.75) calc(var(--space) * 7));
+    background-blend-mode: color-dodge;
+    background-size: var(--imgsize);
+    background-position: 0% calc(var(--background-y) * 1), var(--background-x) var(--background-y);
+    filter: brightness(calc((var(--pointer-from-center) * 0.3) + 0.5)) contrast(2.3) saturate(1);
+    --scanlines-space: 1px;
+    --scanlines-light: #666;
+    --scanlines-dark: black;
+    --bars: 3%;
+    --bar-color: hsla(0, 0%, 70%, 1);
+    --bar-bg: hsla(0, 0%, 0%, 1);
+    mix-blend-mode: color-dodge;
+}
+
+.card[data-rarity="rare holo trainer"] .card__shine:after {
+    content: "";
+    background-image: radial-gradient(farthest-corner ellipse at calc(((var(--pointer-x)) * 0.5) + 25%) calc(((var(--pointer-y)) * 0.5) + 25%), hsl(0, 0%, 100%) 5%, hsla(300, 100%, 11%, 0.6) 40%, hsl(0, 0%, 22%) 120%);
+    background-position: center center;
+    background-size: 400% 500%;
+    filter: brightness(calc((var(--pointer-from-center) * 0.2) + 0.4)) contrast(.85) saturate(1.1);
+    mix-blend-mode: hard-light;
+}
+
+.card[data-rarity="rare holo trainer"] .card__glare {
+    background-image: radial-gradient(farthest-corner circle at var(--pointer-x) var(--pointer-y), hsla(0, 0%, 100%, 1) 10%, hsla(0, 0%, 100%, 0.6) 35%, hsla(180, 11%, 35%, 1) 60%);
+    mix-blend-mode: soft-light;
+    opacity: calc(var(--card-opacity) * .8);
+    filter: brightness(0.8) contrast(1.5);
+}
+/* END RARE HOLO TRAINER */
